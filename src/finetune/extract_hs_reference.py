@@ -134,6 +134,8 @@ if __name__ == "__main__":
         raise FileNotFoundError(f"HS부호 엑셀 파일을 찾을 수 없습니다: {args.xlsx}")
     if args.per_chapter < 1:
         sys.exit(f"--per-chapter는 1 이상이어야 함: {args.per_chapter}")
+    if args.output.is_dir():
+        sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
 
     wb = openpyxl.load_workbook(args.xlsx, read_only=True, data_only=True)
     hs2_map = load_hs2(wb[HS2_SHEET])
