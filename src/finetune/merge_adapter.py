@@ -44,6 +44,12 @@ def run(args: argparse.Namespace) -> None:
     if args.max_seq_length < 1:
         sys.exit(f"--max-seq-length는 1 이상이어야 함: {args.max_seq_length}")
 
+    # output-dir 또는 그 상위 경로가 일반 파일이면 병합 저장 직전의 mkdir에서 실패하므로 모델 로드 전에 막는다.
+    if args.output_dir.is_file():
+        sys.exit(f"--output-dir이 디렉터리가 아니라 파일임: {args.output_dir}")
+    if args.output_dir.parent.is_file():
+        sys.exit(f"--output-dir의 상위 경로가 디렉터리가 아니라 파일임: {args.output_dir.parent}")
+
     from unsloth import FastLanguageModel
 
     logger.info("adapter + 베이스 모델 로드 (unsloth): %s", args.adapter_dir)
