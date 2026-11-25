@@ -48,6 +48,12 @@ def run(args: argparse.Namespace) -> None:
     if not adapter_config_path.is_file():
         sys.exit(f"adapter_config.json을 찾을 수 없음: {adapter_config_path}")
 
+    # output-dir 또는 그 상위 경로가 일반 파일이면 병합 저장 직전의 mkdir에서 실패하므로 모델 로드 전에 막는다.
+    if args.output_dir.is_file():
+        sys.exit(f"--output-dir이 디렉터리가 아니라 파일임: {args.output_dir}")
+    if args.output_dir.parent.is_file():
+        sys.exit(f"--output-dir의 상위 경로가 디렉터리가 아니라 파일임: {args.output_dir.parent}")
+
     import json
 
     import bitsandbytes.functional as bnb_functional
