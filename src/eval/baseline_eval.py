@@ -317,6 +317,10 @@ if __name__ == "__main__":
         sys.exit(f"평가 데이터 파일을 찾을 수 없음: {args.eval_file}")
     if args.limit is not None and args.limit <= 0:
         sys.exit(f"--limit은 1 이상이어야 함: {args.limit}")
+    if args.output.is_dir():
+        sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
+    if args.output.parent.is_file():
+        sys.exit(f"--output의 상위 경로가 디렉터리가 아니라 파일임: {args.output.parent}")
     eval_records = load_eval_records(args.eval_file)
     if args.limit is not None:
         eval_records = eval_records[: args.limit]
