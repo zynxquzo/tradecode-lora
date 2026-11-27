@@ -232,6 +232,10 @@ def run(
     # eval_ratio가 0 이하면 eval이 비고, 1 이상이면 train이 비므로 로드 전에 막는다.
     if not 0 < eval_ratio < 1:
         sys.exit(f"--eval-ratio는 0보다 크고 1보다 작아야 함: {eval_ratio}")
+    if output_dir.is_file():
+        sys.exit(f"--output-dir이 디렉터리가 아니라 파일임: {output_dir}")
+    if output_dir.parent.is_file():
+        sys.exit(f"--output-dir의 상위 경로가 디렉터리가 아니라 파일임: {output_dir.parent}")
 
     logger.info("증강 데이터 로드: %s", input_path)
     raw_records = load_augmented_records(input_path)
