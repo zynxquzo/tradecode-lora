@@ -136,6 +136,8 @@ if __name__ == "__main__":
         sys.exit(f"--per-chapter는 1 이상이어야 함: {args.per_chapter}")
     if args.output.is_dir():
         sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
+    if args.output.parent.is_file():
+        sys.exit(f"--output의 상위 경로가 디렉터리가 아니라 파일임: {args.output.parent}")
 
     wb = openpyxl.load_workbook(args.xlsx, read_only=True, data_only=True)
     hs2_map = load_hs2(wb[HS2_SHEET])
