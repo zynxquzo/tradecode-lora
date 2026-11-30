@@ -317,6 +317,9 @@ if __name__ == "__main__":
         sys.exit(f"평가 데이터 파일을 찾을 수 없음: {args.eval_file}")
     if args.limit is not None and args.limit <= 0:
         sys.exit(f"--limit은 1 이상이어야 함: {args.limit}")
+    # HS_DIGIT_LEVELS에 없는 자릿수면 evaluate()의 rec_matches[code_length]에서 KeyError가 나므로 Ollama 호출 전에 막는다.
+    if args.code_length not in HS_DIGIT_LEVELS:
+        sys.exit(f"--code-length는 {list(HS_DIGIT_LEVELS)} 중 하나여야 함: {args.code_length}")
     if args.output.is_dir():
         sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
     if args.output.parent.is_file():
