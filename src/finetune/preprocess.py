@@ -232,6 +232,9 @@ def run(
     # eval_ratio가 0 이하면 eval이 비고, 1 이상이면 train이 비므로 로드 전에 막는다.
     if not 0 < eval_ratio < 1:
         sys.exit(f"--eval-ratio는 0보다 크고 1보다 작아야 함: {eval_ratio}")
+    # code_length가 0 이하면 모든 hs_code가 빈 문자열로 정규화돼 전 레코드가 스킵되므로 로드 전에 막는다.
+    if code_length < 1:
+        sys.exit(f"--code-length는 1 이상이어야 함: {code_length}")
     if output_dir.is_file():
         sys.exit(f"--output-dir이 디렉터리가 아니라 파일임: {output_dir}")
     if output_dir.parent.is_file():
