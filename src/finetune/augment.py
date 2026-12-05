@@ -181,6 +181,8 @@ if __name__ == "__main__":
         sys.exit(f"--limit은 1 이상이어야 함: {args.limit}")
     if args.n_per_item < 1:
         sys.exit(f"--n-per-item은 1 이상이어야 함: {args.n_per_item}")
+    if not args.model.strip():
+        sys.exit(f"--model은 비어 있을 수 없음: {args.model!r}")
     if args.output.is_dir():
         sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
     if args.output.parent.is_file():
