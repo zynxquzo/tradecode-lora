@@ -183,6 +183,9 @@ if __name__ == "__main__":
         sys.exit(f"--n-per-item은 1 이상이어야 함: {args.n_per_item}")
     if not args.model.strip():
         sys.exit(f"--model은 비어 있을 수 없음: {args.model!r}")
+    # 음수면 augment()가 조용히 대기 없이 진행하므로, 오입력을 알 수 있게 호출 전에 막는다.
+    if args.sleep_between_calls < 0:
+        sys.exit(f"--sleep-between-calls는 0 이상이어야 함: {args.sleep_between_calls}")
     if args.output.is_dir():
         sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
     if args.output.parent.is_file():
