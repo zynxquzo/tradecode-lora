@@ -131,7 +131,7 @@ if __name__ == "__main__":
     if invalid:
         sys.exit(f"--chapters는 2자리 숫자 류 코드여야 함: {invalid}")
     if not args.xlsx.is_file():
-        raise FileNotFoundError(f"HS부호 엑셀 파일을 찾을 수 없습니다: {args.xlsx}")
+        sys.exit(f"HS부호 엑셀 파일을 찾을 수 없음: {args.xlsx}")
     if args.per_chapter < 1:
         sys.exit(f"--per-chapter는 1 이상이어야 함: {args.per_chapter}")
     if args.output.is_dir():

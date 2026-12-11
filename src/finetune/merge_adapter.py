@@ -50,6 +50,10 @@ def run(args: argparse.Namespace) -> None:
     if args.output_dir.parent.is_file():
         sys.exit(f"--output-dir의 상위 경로가 디렉터리가 아니라 파일임: {args.output_dir.parent}")
 
+    # output-dir이 adapter-dir과 같으면 병합 결과가 adapter 파일을 덮어써 원본 adapter를 잃으므로 막는다.
+    if args.output_dir.resolve() == args.adapter_dir.resolve():
+        sys.exit(f"--output-dir은 --adapter-dir과 달라야 함 (adapter 덮어쓰기 방지): {args.output_dir}")
+
     from unsloth import FastLanguageModel
 
     logger.info("adapter + 베이스 모델 로드 (unsloth): %s", args.adapter_dir)
