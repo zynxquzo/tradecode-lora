@@ -235,6 +235,11 @@ def run(
     # code_length가 0 이하면 모든 hs_code가 빈 문자열로 정규화돼 전 레코드가 스킵되므로 로드 전에 막는다.
     if code_length < 1:
         sys.exit(f"--code-length는 1 이상이어야 함: {code_length}")
+    # 2자리 숫자가 아닌 류 코드는 어떤 레코드와도 매치되지 않아 조용히 아무것도 제외하지 않으므로 로드 전에 막는다.
+    if exclude_chapters:
+        invalid = sorted(c for c in exclude_chapters if not (len(c) == 2 and c.isdigit()))
+        if invalid:
+            sys.exit(f"--exclude-chapters는 2자리 숫자 류 코드여야 함: {invalid}")
     if output_dir.is_file():
         sys.exit(f"--output-dir이 디렉터리가 아니라 파일임: {output_dir}")
     if output_dir.parent.is_file():
