@@ -123,7 +123,8 @@ def parse_args() -> argparse.Namespace:
 
 if __name__ == "__main__":
     args = parse_args()
-    chapters = [c.strip() for c in args.chapters.split(",") if c.strip()]
+    # 같은 류가 중복 지정되면 build_rows()가 그 류를 두 번 샘플링해 중복 행이 생기므로 순서를 유지한 채 제거한다.
+    chapters = list(dict.fromkeys(c.strip() for c in args.chapters.split(",") if c.strip()))
 
     if not chapters:
         sys.exit(f"--chapters에 류 코드가 하나도 없습니다: {args.chapters!r}")
