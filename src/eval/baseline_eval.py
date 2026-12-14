@@ -327,6 +327,9 @@ if __name__ == "__main__":
     if args.output.parent.is_file():
         sys.exit(f"--output의 상위 경로가 디렉터리가 아니라 파일임: {args.output.parent}")
     eval_records = load_eval_records(args.eval_file)
+    # 레코드가 0건이면 n=0 가드 때문에 모든 지표가 0%인 리포트가 에러 없이 저장되므로 Ollama 호출 전에 막는다.
+    if not eval_records:
+        sys.exit(f"평가 데이터 파일에 레코드가 없음: {args.eval_file}")
     if args.limit is not None:
         eval_records = eval_records[: args.limit]
     logger.info(
