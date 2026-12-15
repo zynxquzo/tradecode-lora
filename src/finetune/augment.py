@@ -191,6 +191,9 @@ if __name__ == "__main__":
     if args.output.parent.is_file():
         sys.exit(f"--output의 상위 경로가 디렉터리가 아니라 파일임: {args.output.parent}")
     rows = load_raw_rows(args.input)
+    # 데이터 행이 없으면 빈 출력 파일이 에러 없이 저장되고 다음 단계(preprocess)에서야 실패하므로 여기서 막는다.
+    if not rows:
+        sys.exit(f"원본 데이터 파일에 데이터 행이 없음: {args.input}")
     if args.limit is not None:
         rows = rows[: args.limit]
     logger.info("증강 대상: %d행, 모델: %s, 행당 증강 수: %d", len(rows), args.model, args.n_per_item)
