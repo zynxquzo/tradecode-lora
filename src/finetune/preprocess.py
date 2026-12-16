@@ -264,6 +264,9 @@ def run(
             ",".join(sorted(exclude_chapters)),
             len(held_out),
         )
+        # 모든 레코드가 held-out으로 빠지면 train/eval이 빈 파일로 저장되므로 split 전에 막는다.
+        if not converted:
+            sys.exit(f"--exclude-chapters로 모든 레코드가 제외되어 train/eval 대상이 없음: {sorted(exclude_chapters)}")
 
     check_class_imbalance(converted)
 
