@@ -30,6 +30,7 @@ revert_weight_conversion()이 처리하지 못해 NotImplementedError가 난다)
 """
 
 import argparse
+import json
 import logging
 import sys
 from pathlib import Path
@@ -54,7 +55,14 @@ def run(args: argparse.Namespace) -> None:
     if args.output_dir.parent.is_file():
         sys.exit(f"--output-dir의 상위 경로가 디렉터리가 아니라 파일임: {args.output_dir.parent}")
 
-    import json
+    # adapter_config.json이 깨졌거나 base_model_name_or_path가 없으면 무거운 import/모델 로드 뒤에 트레이스백으로 죽으므로 먼저 확인한다.
+    try:
+        adapter_config = json.loads(adapter_config_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        sys.exit(f"adapter_config.json을 JSON으로 읽을 수 없음: {adapter_config_path} ({e})")
+    base_model_name = adapter_config.get("base_model_name_or_path") if isinstance(adapter_config, dict) else None
+    if not isinstance(base_model_name, str) or not base_model_name.strip():
+        sys.exit(f"adapter_config.json에 base_model_name_or_path가 없거나 비어 있음: {adapter_config_path}")
 
     import bitsandbytes.functional as bnb_functional
     import torch
@@ -62,7 +70,6 @@ def run(args: argparse.Namespace) -> None:
     from peft import PeftModel
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
-    base_model_name = json.loads(adapter_config_path.read_text(encoding="utf-8"))["base_model_name_or_path"]
     logger.info("베이스 모델(학습에 실제로 쓰인 4bit 체크포인트 그대로): %s", base_model_name)
 
     logger.info("베이스 모델 로드 (4bit, 파일이 이 형식으로만 저장돼 있어 읽기 위해 필요)")
