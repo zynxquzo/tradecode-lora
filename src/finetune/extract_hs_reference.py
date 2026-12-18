@@ -146,6 +146,9 @@ if __name__ == "__main__":
     hs6_entries = load_hs6_entries(wb[HS6_SHEET])
 
     rows = build_rows(chapters, args.per_chapter, hs2_map, hs4_map, hs6_entries, args.seed)
+    # 지정한 류에 해당하는 항목이 엑셀에 하나도 없으면 헤더만 있는 빈 CSV가 정상 종료로 저장되므로, 파일을 쓰기 전에 막는다.
+    if not rows:
+        sys.exit(f"--chapters {chapters}에 해당하는 HS6 항목이 엑셀에 없어 추출된 행이 0건입니다: {args.xlsx}")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", encoding="utf-8-sig", newline="") as f:
