@@ -322,6 +322,9 @@ if __name__ == "__main__":
     # HS_DIGIT_LEVELS에 없는 자릿수면 evaluate()의 rec_matches[code_length]에서 KeyError가 나므로 Ollama 호출 전에 막는다.
     if args.code_length not in HS_DIGIT_LEVELS:
         sys.exit(f"--code-length는 {list(HS_DIGIT_LEVELS)} 중 하나여야 함: {args.code_length}")
+    # --output이 --eval-file과 같으면 평가 후 리포트가 평가 데이터 원본을 덮어쓰므로 Ollama 호출 전에 막는다.
+    if args.output.resolve() == args.eval_file.resolve():
+        sys.exit(f"--output이 --eval-file과 같아 평가 데이터를 덮어쓰게 됨: {args.output}")
     if args.output.is_dir():
         sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
     if args.output.parent.is_file():
