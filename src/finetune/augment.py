@@ -186,6 +186,9 @@ if __name__ == "__main__":
     # 음수면 augment()가 조용히 대기 없이 진행하므로, 오입력을 알 수 있게 호출 전에 막는다.
     if args.sleep_between_calls < 0:
         sys.exit(f"--sleep-between-calls는 0 이상이어야 함: {args.sleep_between_calls}")
+    # 같은 경로면 API 호출을 모두 마친 뒤 원본 CSV를 JSONL로 덮어쓰게 되므로 호출 전에 막는다.
+    if args.output.resolve() == args.input.resolve():
+        sys.exit(f"--output이 --input과 같아 원본 데이터를 덮어쓰게 됨: {args.output}")
     if args.output.is_dir():
         sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
     if args.output.parent.is_file():
