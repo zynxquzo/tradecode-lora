@@ -135,6 +135,9 @@ if __name__ == "__main__":
         sys.exit(f"HS부호 엑셀 파일을 찾을 수 없음: {args.xlsx}")
     if args.per_chapter < 1:
         sys.exit(f"--per-chapter는 1 이상이어야 함: {args.per_chapter}")
+    # --output이 --xlsx와 같으면 원본 HS부호 엑셀이 CSV로 덮어써져 손상되므로, 엑셀을 열기 전에 막는다.
+    if args.output.resolve() == args.xlsx.resolve():
+        sys.exit(f"--output이 --xlsx와 같은 파일입니다. 원본이 덮어써집니다: {args.output}")
     if args.output.is_dir():
         sys.exit(f"--output이 디렉터리입니다. 파일 경로를 지정하세요: {args.output}")
     if args.output.parent.is_file():
