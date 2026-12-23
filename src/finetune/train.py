@@ -207,6 +207,9 @@ def run(args: argparse.Namespace) -> None:
     # training-log의 상위 경로가 일반 파일이면 로그 파일 생성(mkdir) 시점에 실패하므로 모델 로드 전에 막는다.
     if args.training_log.parent.is_file():
         sys.exit(f"--training-log의 상위 경로가 디렉터리가 아니라 파일임: {args.training_log.parent}")
+    # training-log가 train-file과 같으면 학습 끝에 로그가 학습 데이터에 append되어 데이터가 오염되므로 모델 로드 전에 막는다.
+    if args.training_log.resolve() == args.train_file.resolve():
+        sys.exit(f"--training-log가 --train-file과 같을 수 없음: {args.training_log}")
 
     # transformers/peft/trl/bitsandbytes는 GPU 환경(Colab/Kaggle 등)에서만 설치되어
     # 있다고 가정하고 함수 내부에서 import한다 (로컬 CPU 환경에서 이 파일을 import만
