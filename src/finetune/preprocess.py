@@ -244,6 +244,11 @@ def run(
         sys.exit(f"--output-dir이 디렉터리가 아니라 파일임: {output_dir}")
     if output_dir.parent.is_file():
         sys.exit(f"--output-dir의 상위 경로가 디렉터리가 아니라 파일임: {output_dir.parent}")
+    # --input이 출력 파일 중 하나와 같으면 split 후 저장 단계에서 원본을 덮어쓰므로 로드 전에 막는다.
+    output_files = [output_dir / name for name in ("train.jsonl", "eval.jsonl", "held_out_eval.jsonl")]
+    for output_file in output_files:
+        if output_file.resolve() == input_path.resolve():
+            sys.exit(f"--input이 출력 파일과 같아 원본 데이터를 덮어쓰게 됨: {output_file}")
 
     logger.info("증강 데이터 로드: %s", input_path)
     raw_records = load_augmented_records(input_path)
