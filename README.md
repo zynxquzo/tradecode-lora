@@ -206,7 +206,9 @@ python src/finetune/preprocess.py --input data/processed/augmented.jsonl --outpu
 
 ### 2. Baseline 평가 (로컬, Ollama 필요)
 ```
-python src/eval/baseline_eval.py --model gemma2:2b --prompt-style zero_shot --output docs/01-baseline_result.md
+python src/eval/baseline_eval.py --eval-file data/processed_simple/eval.jsonl \
+    --model gemma2:2b --prompt-style zero_shot --code-length 4 \
+    --output outputs/baseline_result.md
 ```
 
 ### 3. LoRA 학습 (Colab/Kaggle GPU)
@@ -233,7 +235,7 @@ bash src/serving/build_ollama_model.sh outputs/merged_plain
 ```
 python src/eval/baseline_eval.py --eval-file data/processed_simple/eval.jsonl \
     --model tradecode-gemma2 --prompt-style finetuned --code-length 4 \
-    --output docs/13-experiment4_leakfixed_result.md
+    --output outputs/eval_result.md
 ```
 (`--code-length`는 `preprocess.py`로 데이터를 만들 때 쓴 자릿수와 반드시 맞춰야
 한다 — 실험 3부터 4자리.)
